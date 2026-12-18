@@ -244,8 +244,7 @@ public partial class StatsPage : ContentPage
             return;
         }
 
-        ProfileStore.AddWeight(kg, WeightDate.Date);
-        WeightInput.Text = "";
+        ProfileStore.AddWeight(kg, WeightDate.Date ?? DateTime.Today);
         InfoLabel.Text = ProfileStore.Active?.Settings != null
             ? "Записано. Вес в параметрах обновлён, норма калорий пересчитана."
             : "Записано.";
