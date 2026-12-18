@@ -12,13 +12,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: actions/setup-dotnet@v4
         with:
-          dotnet-version: '9.0.x'
-      - name: Install MAUI iOS
-        run: dotnet workload install maui-ios
+          dotnet-version: '11.0.x'
+          dotnet-quality: 'preview'
+      - name: Install MAUI workloads
+        run: dotnet workload install maui-ios maui-android
       - name: Build
-        run: dotnet publish -f net9.0-ios -c Release
+        run: dotnet publish -f net11.0-ios -c Release
       - name: Upload IPA
         uses: actions/upload-artifact@v4
         with:
           name: ios-ipa
-          path: bin/Release/net9.0-ios/**/publish/*.ipa
+          path: bin/Release/net11.0-ios/**/publish/*.ipa
