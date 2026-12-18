@@ -23,7 +23,7 @@ jobs:
         run: dotnet workload install maui
 
       - name: Build unsigned IPA
-        run: dotnet publish -f net11.0-ios -c Release -p:EnableCodeSigning=false
+        run: dotnet publish -f net11.0-ios -c Release -p:DisableCodeSigning=true -p:CodesignKey="" -p:CodesignEntitlements=""
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
