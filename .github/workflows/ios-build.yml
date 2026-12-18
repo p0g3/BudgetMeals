@@ -7,23 +7,23 @@ on:
 
 jobs:
   build-ios:
-    runs-on: macos-26
+    runs-on: xcode-27
     steps:
       - uses: actions/checkout@v4
 
-      - name: Build unsigned IPA
-        run: dotnet publish -f net11.0-ios -c Release -r ios-arm64 -p:EnableCodeSigning=false -p:DisableCodeSigning=true -p:CodesignKey="" -p:CodesignEntitlements=""
+      - name: Select Xcode 27.3
+        run: sudo xcode-select -s /Applications/Xcode_27.3.app/Contents/Developer
 
       - uses: actions/setup-dotnet@v4
         with:
           dotnet-version: '11.0.x'
           dotnet-quality: 'preview'
 
-      - name: Install MAUI workload
-        run: dotnet workload install maui
+      - name: Install MAUI workloads
+        run: dotnet workload install maui-ios maui-android
 
       - name: Build unsigned IPA
-        run: dotnet publish -f net11.0-ios -c Release -p:DisableCodeSigning=true -p:CodesignKey="" -p:CodesignEntitlements=""
+        run: dotnet publish -f net11.0-ios -c Release -r ios-arm64 -p:EnableCodeSigning=false -p:DisableCodeSigning=true -p:CodesignKey="" -p:CodesignEntitlements=""
 
       - name: Upload IPA
         uses: actions/upload-artifact@v4
