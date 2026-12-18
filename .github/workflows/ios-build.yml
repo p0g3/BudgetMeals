@@ -11,8 +11,8 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Select Xcode 27.3
-        run: sudo xcode-select -s /Applications/Xcode_27.3.app/Contents/Developer
+      - name: Build unsigned IPA
+        run: dotnet publish -f net11.0-ios -c Release -r ios-arm64 -p:EnableCodeSigning=false -p:DisableCodeSigning=true -p:CodesignKey="" -p:CodesignEntitlements=""
 
       - uses: actions/setup-dotnet@v4
         with:
